@@ -3,6 +3,7 @@ const puppeteer = require("puppeteer");
 async function scrapeColorVariant(handle, colorName) {
   const browser = await puppeteer.launch({
     headless: false,
+    defaultViewport: null, 
     args: [
       "--no-sandbox",
       "--disable-setuid-sandbox",
@@ -12,7 +13,7 @@ async function scrapeColorVariant(handle, colorName) {
 
   const page = await browser.newPage();
   await page.goto(`https://6ixice.com/products/${handle}.js`, {
-    waitUntil: "networkidle2",
+       waitUntil: "domcontentloaded", timeout: 99999999
   });
 
   const rawData = await page.evaluate(() =>

@@ -1,7 +1,9 @@
-const scrapeAndSave = require("../controllers/scrapeAndSave");
+const scrape6ixiceProduct = require("../controllers/scrape6ixiceProduct");
+
+
 
 const router = require("express").Router();
 
-router.post("/scrappedProductData", scrapeAndSave);
+router.post("/scrappedProductData", scrape6ixiceProduct);
 
 module.exports = router;
